@@ -1,0 +1,63 @@
+<div class="container mx-auto">
+  <h1 class="text-3xl font-bold mb-2">Upcoming Events</h1>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 mb-1">
+    <mat-form-field class="w-full">
+      <mat-label>Category</mat-label>
+      <mat-select [formControl]="categoryFilter">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{cat}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>From Date</mat-label>
+      <input matInput [matDatepicker]="fromPicker" [formControl]="dateFrom">
+      <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>To Date</mat-label>
+      <input matInput [matDatepicker]="toPicker" [formControl]="dateTo">
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>Search</mat-label>
+      <input matInput [formControl]="searchTerm">
+    </mat-form-field>
+  </div>
+  <table mat-table [dataSource]="filteredEvents" class="w-full">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef class="p-2 border">Name</th>
+      <td mat-cell *matCellDef="let event" class="p-2 border">{{event.name}}</td>
+    </ng-container>
+    <ng-container matColumnDef="dateTime">
+      <th mat-header-cell *matHeaderCellDef class="p-2 border">Date & Time</th>
+      <td mat-cell *matCellDef="let event" class="p-2 border">{{event.dateTime | date:'medium'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="location">
+      <th mat-header-cell *matHeaderCellDef class="p-2 border">Location</th>
+      <td mat-cell *matCellDef="let event" class="p-2 border">{{event.location}}</td>
+    </ng-container>
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef class="p-2 border">Category</th>
+      <td mat-cell *matCellDef="let event" class="p-2 border">{{event.category}}</td>
+    </ng-container>
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef class="p-2 border">Description</th>
+      <td mat-cell *matCellDef="let event" class="p-2 border">{{event.description || 'N/A'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef class="p-2 border">Actions</th>
+      <td mat-cell *matCellDef="let event" class="p-2 border">
+        <button mat-icon-button [routerLink]="['/events', event.id, 'edit']" class="mr-2">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button (click)="deleteEvent(event.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

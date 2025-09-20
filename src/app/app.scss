@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.mat-sidenav-container {
+  height: 100vh;
+}
+
+.mat-sidenav {
+  background: #ffffff;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.mat-nav-list .active-link {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .mat-sidenav {
+    width: 250px;
+  }
+  .mat-toolbar {
+    padding: 8px;
+  }
+}
+
+
+
+

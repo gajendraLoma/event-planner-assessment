@@ -1,0 +1,19 @@
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+  }
+  
+  th, td {
+    text-align: left;
+  }
+  
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
